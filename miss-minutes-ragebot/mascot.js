@@ -408,7 +408,6 @@ window.MascotEngine = (() => {
 
     spawnBurst(x, y, 42, true);
     say("CORNER HIT!! 🎉", 2200);
-    window.CartoonAudio.cornerHit();
   }
 
   // Eye tracking toward pointer
@@ -478,7 +477,6 @@ window.MascotEngine = (() => {
       vy = (Math.random() > 0.5 ? 1 : -1) * spdY;
       setStatus("DVD Screensaver Mode — hunting corners!");
       say("No disk inserted! Watching for corners...", 2200);
-      window.CartoonAudio.boing();
     }
   }
 
@@ -490,7 +488,6 @@ window.MascotEngine = (() => {
 
     isStunting = true;
     actor.classList.add("is-stunting", "is-dizzy", "is-flying", "is-thinking");
-    window.CartoonAudio.swirl();
     say(window.RageBrain.randomClickQuip(), 2100);
     setStatus("Performing chrono-swirl stunt!");
 
@@ -514,8 +511,6 @@ window.MascotEngine = (() => {
         ],
         { duration: 1550, easing: "cubic-bezier(0.34, 1.25, 0.64, 1)" }
       );
-      setTimeout(() => window.CartoonAudio.flyOut(), 420);
-      setTimeout(() => window.CartoonAudio.flyIn(), 880);
       anim.onfinish = finishStunt;
     } else if (stuntType === 1) {
       // Rocket straight up -> pop out bottom-left corner -> land with bounce!
@@ -530,8 +525,6 @@ window.MascotEngine = (() => {
         ],
         { duration: 1500, easing: "cubic-bezier(0.28, 1.3, 0.58, 1)" }
       );
-      setTimeout(() => window.CartoonAudio.flyOut(), 260);
-      setTimeout(() => window.CartoonAudio.flyIn(), 840);
       anim.onfinish = finishStunt;
     } else {
       // Boomerang tornado spin!
@@ -626,7 +619,6 @@ window.MascotEngine = (() => {
             8,
             false
           );
-          window.CartoonAudio.boing();
         }
       }
     }

@@ -29,7 +29,6 @@
   const btnPhaseBw = document.getElementById("btn-phase-battleworld");
   const btnPhaseDoom = document.getElementById("btn-phase-doom");
   const btnSurprise = document.getElementById("btn-surprise");
-  const btnSound = document.getElementById("btn-sound");
 
   const btnPrev = document.getElementById("btn-prev");
   const btnPlay = document.getElementById("btn-play");
@@ -438,7 +437,6 @@
     setTimeout(() => climaxVignette.classList.remove("flash"), 520);
     spawnLightning(4, true);
     spawnSparks(window.innerWidth / 2, window.innerHeight * 0.45, 42, true);
-    window.DoomAudio.climaxHit();
   }
 
   function goToScene(idx, playSound = false) {
@@ -450,7 +448,6 @@
     if (sc.isClimax) {
       triggerClimaxEffect();
     } else if (playSound) {
-      window.DoomAudio.sceneAdvance();
     }
   }
 
@@ -472,12 +469,10 @@
 
     if (nextMode === "battleworld") {
       timelineStatus.textContent = "BATTLEWORLD FOCUS";
-      window.DoomAudio.portalOpen();
       spawnLightning(3, false);
       spawnSparks(window.innerWidth / 2, window.innerHeight / 2, 48, false);
     } else if (nextMode === "doom") {
       timelineStatus.textContent = "GOD EMPEROR DOOM";
-      window.DoomAudio.doomReveal();
       spawnLightning(5, true);
       spawnSparks(window.innerWidth / 2, window.innerHeight * 0.42, 60, true);
     } else {
@@ -502,7 +497,6 @@
       landPrediction.textContent = land.prediction;
       landMascots.innerHTML = window.Mascots.renderChips(land.cast);
       landCard.classList.remove("hidden");
-      window.DoomAudio.chime();
       spawnSparks(
         btn.getBoundingClientRect().left + 10,
         btn.getBoundingClientRect().top + 10,
@@ -559,7 +553,6 @@
       if (appMode === "movie") {
         timelineStatus.textContent = isPlaying ? `AUTO-PLAYING (${playbackSpeed}×)` : "PAUSED";
       }
-      window.DoomAudio.chime();
     });
   });
 
@@ -570,14 +563,7 @@
     goToScene(Math.round(frac * (scenes.length - 1)), true);
   });
 
-  btnSound.addEventListener("click", () => {
-    const on = window.DoomAudio.toggle();
-    btnSound.textContent = on ? "🔊" : "🔇";
-    btnSound.setAttribute("aria-pressed", String(on));
-  });
-
   btnSurprise.addEventListener("click", () => {
-    window.DoomAudio.hexBurst();
     spawnLightning(5, Math.random() > 0.45);
     spawnSparks(window.innerWidth / 2, window.innerHeight * 0.42, 52, true);
     const prophecy = window.DoomData.hexProphecies[hexIdx % window.DoomData.hexProphecies.length];

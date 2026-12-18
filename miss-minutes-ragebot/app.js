@@ -11,7 +11,6 @@
 
   const btnDvd = document.getElementById("btn-dvd");
   const btnSurprise = document.getElementById("btn-surprise");
-  const btnSound = document.getElementById("btn-sound");
   const btnClear = document.getElementById("btn-clear");
   const btnSwirl = document.getElementById("btn-swirl");
   const btnWalk = document.getElementById("btn-walk");
@@ -123,7 +122,6 @@
     resetIdleTimer();
     isResponding = true;
     chatInput.value = "";
-    window.CartoonAudio.send();
     addMessage("user", text);
 
     const mode = rageModeSelect.value;
@@ -152,8 +150,7 @@
         i = Math.min(total, i + chunk);
         bubble.innerHTML = formatMessage(reply.text.slice(0, i));
         scrollBottom();
-        if (i % 9 === 0) window.CartoonAudio.replyBlip();
-
+        
         if (i >= total) {
           clearInterval(timer);
           // Append fake confidence / source badges
@@ -212,19 +209,11 @@
     } else {
       window.MascotEngine.setMode("walk");
       window.MascotEngine.say("Just stretchin' my clock legs!", 2000);
-      window.CartoonAudio.pop();
     }
-  });
-
-  btnSound.addEventListener("click", () => {
-    const on = window.CartoonAudio.toggle();
-    btnSound.textContent = on ? "🔊" : "🔇";
-    btnSound.setAttribute("aria-pressed", String(on));
   });
 
   btnClear.addEventListener("click", () => {
     chatLog.innerHTML = "";
-    window.CartoonAudio.pop();
     window.MascotEngine.say("Timeline wiped! Still my fault? Never!", 2200);
     addMessage(
       "bot",
@@ -237,7 +226,6 @@
   let surpriseIdx = 0;
   btnSurprise.addEventListener("click", () => {
     resetIdleTimer();
-    window.CartoonAudio.surprise();
     const roll = surpriseIdx % 4;
     surpriseIdx += 1;
 

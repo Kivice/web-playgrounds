@@ -13,37 +13,13 @@
 
   const btnGravity = document.getElementById("btn-gravity");
   const btnParty = document.getElementById("btn-party");
-  const btnSound = document.getElementById("btn-sound");
   const btnTheme = document.getElementById("btn-theme");
   const swatches = Array.from(document.querySelectorAll(".swatch"));
 
   const termLog = document.getElementById("term-log");
   const termForm = document.getElementById("term-form");
   const termInput = document.getElementById("term-input");
-
-  // Procedural Web Audio sound ticks
-  let soundOn = true;
-  let audioCtx = null;
-  function blip(f1 = 420, f2 = 680, dur = 0.08, type = "triangle", vol = 0.06) {
-    if (!soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const t = audioCtx.currentTime;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(f1, t);
-      o.frequency.exponentialRampToValueAtTime(Math.max(50, f2), t + dur);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start(t);
-      o.stop(t + dur + 0.02);
-    } catch {}
-  }
+  function blip() {}
 
   // Resize canvases
   function resize() {
@@ -166,11 +142,6 @@
   });
 
   // Sound toggle
-  btnSound.addEventListener("click", () => {
-    soundOn = !soundOn;
-    btnSound.textContent = soundOn ? "🔊" : "🔇";
-    btnSound.setAttribute("aria-pressed", String(soundOn));
-  });
 
   // Party button
   function throwParty() {

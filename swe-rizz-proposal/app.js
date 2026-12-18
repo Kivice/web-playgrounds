@@ -46,7 +46,6 @@
   let lineIdx = 0;
   let sigmaOn = true;
   let voOn = true;
-  let sfxOn = true;
   let yesScale = 1;
   let dodgeCount = 0;
   let selectedVibe = "Coffee & Debugging";
@@ -85,54 +84,14 @@
   // =========================================================
   // PROCEDURAL SFX (Sigma Bass Boom, Boing, Chime, Fanfare)
   // =========================================================
-  let audioCtx = null;
-  function ensureAudio() {
-    if (!sfxOn) return null;
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-
-  function tone(f1, f2, dur, type = "sine", vol = 0.08, delay = 0) {
-    const c = ensureAudio();
-    if (!c) return;
-    const t = c.currentTime + delay;
-    const o = c.createOscillator();
-    const g = c.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(f1, t);
-    if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(25, f2), t + dur);
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g);
-    g.connect(c.destination);
-    o.start(t);
-    o.stop(t + dur + 0.03);
-  }
-
   function sigmaBoom() {
-    tone(110, 34, 0.55, "sine", 0.22);
-    tone(88, 28, 0.48, "triangle", 0.14);
     document.body.classList.remove("sigma-shake");
     void document.body.offsetWidth;
     document.body.classList.add("sigma-shake");
   }
-
-  function boing() {
-    tone(220, 560, 0.12, "triangle", 0.08);
-    tone(560, 260, 0.12, "sine", 0.06, 0.09);
-  }
-
-  function chime() {
-    tone(523, 784, 0.18, "triangle", 0.06);
-    tone(659, 1046, 0.24, "sine", 0.05, 0.07);
-  }
-
-  function fanfare() {
-    [523, 659, 784, 1046].forEach((n, i) => tone(n, n * 1.01, 0.25, "triangle", 0.1, i * 0.09));
-    sigmaBoom();
-  }
+  function boing() {}
+  function chime() {}
+  function fanfare() { sigmaBoom(); }
 
   // =========================================================
   // CUSTOM AUDIO VOICE-OVER PLAYER (With Punchline Sync Hook)
@@ -329,12 +288,6 @@
     e.currentTarget.classList.toggle("active", voOn);
     e.currentTarget.textContent = voOn ? "🎙 VO: ON" : "🔇 VO: OFF";
     if (!voOn) stopVO();
-  });
-
-  document.getElementById("btn-sfx").addEventListener("click", (e) => {
-    sfxOn = !sfxOn;
-    e.currentTarget.classList.toggle("active", sfxOn);
-    e.currentTarget.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
   });
 
   // Vibe picker
