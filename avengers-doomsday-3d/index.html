@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers: Doomsday — 3D Arcane Plot Map &amp; Battleworld</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-movie">
+  <!-- Centered Battleworld Real-Style Backdrop (Gaussian blurred during Movie, SHARP in Battleworld Focus!) -->
+  <div id="battleworld-stage" class="battleworld-stage" aria-label="Battleworld interactive map">
+    <div class="battleworld-frame">
+      <img
+        id="battleworld-img"
+        src="assets/battleworld.jpg"
+        alt="Battleworld patchwork planet stitched together by God Emperor Doom"
+        draggable="false"
+      />
+      <!-- Subtle arcane grid overlay when in focus -->
+      <div class="bw-arcane-overlay" aria-hidden="true"></div>
+
+      <!-- Clickable Battleworld Lands (injected by app.js) -->
+      <div id="land-pins" class="land-pins" aria-label="Clickable Battleworld lands"></div>
+    </div>
+  </div>
+
+  <!-- God Emperor Doom dramatic transition portrait (photorealistic!) -->
+  <div id="doom-reveal" class="doom-reveal" aria-hidden="true">
+    <div class="doom-aura"></div>
+    <div class="doom-portrait-card">
+      <div class="doom-visual-slot" id="doom-visual-slot">
+        <img
+          id="doom-photo"
+          src="assets/god-emperor-doom.jpg"
+          alt="God Emperor Doom on his cosmic throne"
+          onerror="this.style.display='none'; document.getElementById('doom-svg-fallback').style.display='block';"
+        />
+        <svg id="doom-svg-fallback" style="display:none;" viewBox="0 0 420 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="God Emperor Doom emerald throne artwork">
+          <defs>
+            <radialGradient id="gd-bg" cx="50%" cy="38%" r="70%">
+              <stop offset="0%" stop-color="#0d5432"/>
+              <stop offset="48%" stop-color="#062214"/>
+              <stop offset="100%" stop-color="#020806"/>
+            </radialGradient>
+            <linearGradient id="gd-cloak" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7fff9"/>
+              <stop offset="55%" stop-color="#d2e4db"/>
+              <stop offset="100%" stop-color="#7fa393"/>
+            </linearGradient>
+            <linearGradient id="gd-mask" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e3eeea"/>
+              <stop offset="55%" stop-color="#9fb3ac"/>
+              <stop offset="100%" stop-color="#4e615a"/>
+            </linearGradient>
+            <radialGradient id="gd-orb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="40%" stop-color="#00ff88"/>
+              <stop offset="100%" stop-color="rgba(0,255,136,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="420" height="480" fill="url(#gd-bg)"/>
+          <!-- Cosmic rune rings -->
+          <circle cx="210" cy="195" r="145" fill="none" stroke="#00ff88" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>
+          <circle cx="210" cy="195" r="172" fill="none" stroke="#f5d061" stroke-width="1.6" stroke-dasharray="4 10" opacity="0.45"/>
+          <!-- Throne spires -->
+          <path d="M90 480 L110 110 L150 60 L165 180 L255 180 L270 60 L310 110 L330 480 Z" fill="#06140e" stroke="#188c55" stroke-width="2.5"/>
+          <!-- Ivory Royal Cloak & Hood -->
+          <path d="M40 480 Q50 280 120 235 L138 140 Q210 56 282 140 L300 235 Q370 280 380 480 Z" fill="url(#gd-cloak)" stroke="#052114" stroke-width="5"/>
+          <!-- Inner dark hood shadow -->
+          <path d="M148 265 Q142 140 210 112 Q278 140 272 265 Q245 292 210 296 Q175 292 148 265 Z" fill="#04110b"/>
+          <!-- Sculpted metallic mask -->
+          <path d="M166 178 Q210 152 254 178 L248 256 Q210 290 172 256 Z" fill="url(#gd-mask)" stroke="#072116" stroke-width="3.5"/>
+          <!-- Glowing emerald eyes -->
+          <path d="M174 202 Q191 193 204 202 L201 212 Q188 214 176 209 Z" fill="#04140c"/>
+          <path d="M216 202 Q229 193 246 202 L244 209 Q232 214 219 212 Z" fill="#04140c"/>
+          <ellipse cx="190" cy="205" rx="8" ry="4" fill="#00ff88"/>
+          <ellipse cx="230" cy="205" rx="8" ry="4" fill="#00ff88"/>
+          <!-- Grille jaw -->
+          <rect x="184" y="238" width="52" height="22" rx="6" fill="#5e706a" stroke="#081f15" stroke-width="2.5"/>
+          <line x1="196" y1="238" x2="196" y2="260" stroke="#081f15" stroke-width="2.2"/>
+          <line x1="210" y1="238" x2="210" y2="260" stroke="#081f15" stroke-width="2.2"/>
+          <line x1="224" y1="238" x2="224" y2="260" stroke="#081f15" stroke-width="2.2"/>
+          <!-- Gold cloak medallions & chain -->
+          <circle cx="145" cy="316" r="18" fill="#f5d061" stroke="#3b2b00" stroke-width="3.5"/>
+          <circle cx="275" cy="316" r="18" fill="#f5d061" stroke="#3b2b00" stroke-width="3.5"/>
+          <path d="M162 320 Q210 348 258 320" fill="none" stroke="#f5d061" stroke-width="5"/>
+          <!-- Chest armor -->
+          <path d="M158 345 L262 345 L278 480 L142 480 Z" fill="#8ea39b" stroke="#081f15" stroke-width="3"/>
+          <!-- Arcane green magic orb above gauntleted palm -->
+          <circle cx="315" cy="385" r="54" fill="url(#gd-orb)"/>
+          <circle cx="315" cy="385" r="18" fill="#d9ffec" opacity="0.9"/>
+          <!-- Lightning arcs -->
+          <path d="M295 340 L315 362 L302 384 L328 408" fill="none" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          <path d="M100 370 L124 352 L114 388 L142 368" fill="none" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="doom-caption">
+        <span class="doom-kicker">ALL HAIL</span>
+        <h2>GOD EMPEROR DOOM</h2>
+        <p>Architect of Battleworld • Sovereign of Secret Wars</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Green Magic Lightning & Flash FX overlay -->
+  <canvas id="fx-overlay" aria-hidden="true"></canvas>
+  <div id="climax-vignette" class="climax-vignette" aria-hidden="true"></div>
+
+  <!-- Three.js 3D WebGL Canvas -->
+  <div id="three-container" class="three-container" aria-label="3D Doomsday plot timeline"></div>
+
+  <!-- Floating HUD -->
+  <header class="hud-top">
+    <div class="brand-lockup">
+      <div class="doom-seal" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#062115" stroke="#00ff88" stroke-width="2.5" />
+          <polygon points="20,8 30,20 20,32 10,20" fill="none" stroke="#f5d061" stroke-width="2" />
+          <circle cx="20" cy="20" r="4" fill="#00ff88" />
+        </svg>
+      </div>
+      <div>
+        <h1>AVENGERS: <span class="green-glow">DOOMSDAY</span></h1>
+        <p class="hud-sub">Interactive 3D Arcane Plot Map • Mascot Edition • Fan Theory Timeline</p>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-phase-movie" class="rune-btn active" type="button">🎬 Movie Map</button>
+      <button id="btn-phase-battleworld" class="rune-btn" type="button">🌍 Battleworld</button>
+      <button id="btn-phase-doom" class="rune-btn" type="button">👑 God Doom</button>
+      <button id="btn-surprise" class="rune-btn btn-hex" type="button">⚡ Surprise Me</button>
+      <button id="btn-sound" class="rune-btn btn-icon" type="button" title="Toggle Doom arcane sound" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <!-- Active Scene Info Card (Movie Mode) -->
+  <aside id="scene-hud" class="scene-hud" aria-live="polite">
+    <div class="scene-hud-top">
+      <span id="scene-act" class="act-badge">ACT I • SCENE 1</span>
+      <span id="climax-badge" class="climax-badge hidden">★ CLIMAX ★</span>
+    </div>
+    <h2 id="scene-title">The First Incursion</h2>
+    <p id="scene-desc">Loading multiverse timeline...</p>
+    <div id="scene-mascots" class="scene-mascots"></div>
+  </aside>
+
+  <!-- Secret Wars Land Prediction Drawer (Battleworld Mode) -->
+  <aside id="land-card" class="land-card hidden" aria-live="polite">
+    <button id="btn-close-land" class="land-close" type="button" aria-label="Close land details">✕</button>
+    <div class="land-eyebrow" id="land-eyebrow">BATTLEWORLD DOMAIN</div>
+    <h2 id="land-name">Doomstadt</h2>
+    <div class="land-meta">
+      <span class="land-pill" id="land-threat">Threat: Omega</span>
+      <span class="land-pill gold" id="land-odds">Secret Wars Odds: 98%</span>
+    </div>
+    <p id="land-prediction" class="land-prediction"></p>
+    <div class="land-cast-label">KEY MASCOT PLAYERS</div>
+    <div id="land-mascots" class="scene-mascots"></div>
+  </aside>
+
+  <!-- Surprise Hex Prophecy Toast -->
+  <div id="hex-toast" class="hex-toast" aria-live="polite"></div>
+
+  <!-- Battleworld instruction pill -->
+  <div id="bw-hint" class="bw-hint hidden">
+    ✨ Battleworld is in focus — click any glowing green land to reveal what <strong>Secret Wars</strong> predicts!
+  </div>
+
+  <!-- Bottom Automatic Movie Controls & Timeline Scrubber -->
+  <footer id="player-bar" class="player-bar">
+    <div class="player-controls">
+      <button id="btn-prev" class="ctrl-btn" type="button" title="Previous scene">⏮</button>
+      <button id="btn-play" class="ctrl-btn ctrl-play" type="button" title="Play / Pause automatic movie">⏸</button>
+      <button id="btn-next" class="ctrl-btn" type="button" title="Next scene">⏭</button>
+      <button id="btn-next-climax" class="ctrl-btn ctrl-climax" type="button" title="Jump to next climax">🔥 Next Climax</button>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-track" id="timeline-track" role="slider" aria-label="Movie timeline">
+        <div id="timeline-fill" class="timeline-fill"></div>
+        <div id="timeline-markers" class="timeline-markers"></div>
+      </div>
+      <div class="timeline-labels">
+        <span id="timeline-scene-label">Scene 1 / 10</span>
+        <span id="timeline-status">AUTO-PLAYING</span>
+      </div>
+    </div>
+
+    <div class="speed-group" role="group" aria-label="Playback speed">
+      <button class="speed-btn" data-speed="0.5" type="button">0.5× </button>
+      <button class="speed-btn" data-speed="1" type="button">1×</button>
+      <button class="speed-btn active" data-speed="2" type="button">2×</button>
+    </div>
+  </footer>
+
+  <!-- Three.js from jsDelivr CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="mascots.js"></script>
+  <script src="story-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

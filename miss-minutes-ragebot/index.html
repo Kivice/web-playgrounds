@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miss Minutes — Hallucination & Ragebait AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative cartoony halftone & starburst background -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-rays" aria-hidden="true"></div>
+
+  <!-- Confetti & comic FX layer -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Corner hit celebration toast -->
+  <div id="corner-banner" class="corner-banner" aria-live="polite">
+    <span class="corner-badge">CORNER HIT!!</span>
+    <span id="corner-text">TICK-TOCK, GENIUS!</span>
+  </div>
+
+  <!-- Surprise floating popup -->
+  <div id="surprise-toast" class="surprise-toast" aria-live="polite"></div>
+
+  <!-- Flying / Walking / DVD-bouncing Miss Minutes live actor layer -->
+  <div id="mascot-stage" class="mascot-stage" aria-label="Animated Miss Minutes mascot">
+    <div id="mascot-actor" class="mascot-actor mode-center" role="button" tabindex="0" title="Click Miss Minutes for a stunt!">
+      <div id="mascot-bubble" class="mascot-bubble" aria-live="polite">Hey y'all! Click me!</div>
+      <div id="mascot-spinner" class="mascot-spinner">
+        <div id="mascot-svg-wrap" class="mascot-svg-wrap">
+          <!-- High-resolution inline SVG injected by mascot.js -->
+        </div>
+      </div>
+      <div id="mascot-shadow" class="mascot-shadow" aria-hidden="true"></div>
+      <div class="speed-lines" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main cartoony app shell -->
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <circle cx="18" cy="18" r="15" fill="#FF6B1A" stroke="#2A1200" stroke-width="3" />
+            <circle cx="18" cy="18" r="10.5" fill="#FFFDF7" stroke="#2A1200" stroke-width="2" />
+            <line x1="18" y1="18" x2="18" y2="11" stroke="#2A1200" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="18" y1="18" x2="23.5" y2="20" stroke="#E04F00" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2" fill="#2A1200" />
+          </svg>
+        </div>
+        <div>
+          <h1>MISS MINUTES <span class="tm">AI™</span></h1>
+          <p class="subtitle">100% Confident • 0% Accurate • Certified Ragebait</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="stat-pill" title="Accuracy guaranteed to be terrible">
+          <span class="pill-label">HALLUCINATING</span>
+          <span id="hallucination-pct" class="pill-val">99.9%</span>
+        </div>
+
+        <div class="stat-pill dvd-stat" title="DVD Corner Hits">
+          <span class="pill-label">CORNERS</span>
+          <span id="corner-count" class="pill-val">0</span>
+        </div>
+
+        <select id="rage-mode" class="cartoon-select" aria-label="Ragebait level">
+          <option value="mild">Mode: Mildly Wrong</option>
+          <option value="smug" selected>Mode: Unrepentantly Smug</option>
+          <option value="gaslight">Mode: Chrono-Gaslight</option>
+        </select>
+
+        <button id="btn-dvd" class="cartoon-btn btn-white" type="button" title="Toggle Blu-ray / DVD screensaver bounce">
+          <span class="btn-icon">📀</span> DVD Bounce
+        </button>
+
+        <button id="btn-surprise" class="cartoon-btn btn-orange" type="button" title="Trigger a surprise animation or hallucination">
+          <span class="btn-icon">✨</span> Surprise Me
+        </button>
+
+        <button id="btn-sound" class="cartoon-btn btn-icon-only btn-white" type="button" title="Toggle sound effects" aria-pressed="true">
+          🔊
+        </button>
+
+        <button id="btn-clear" class="cartoon-btn btn-icon-only btn-white" type="button" title="Clear chat">
+          🧹
+        </button>
+      </div>
+    </header>
+
+    <!-- Center stage space so Miss Minutes has her spotlight -->
+    <main class="main-layout">
+      <section class="hero-status" aria-live="polite">
+        <span id="status-chip" class="status-chip">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Idle &amp; ready to lie to you</span>
+        </span>
+        <div class="hero-actions">
+          <button id="btn-swirl" class="mini-pill-btn" type="button">🌀 Swirl Stunt</button>
+          <button id="btn-walk" class="mini-pill-btn" type="button">🚶 Walk Around</button>
+        </div>
+      </section>
+
+      <!-- Chat Dock -->
+      <section class="chat-panel" aria-label="Chatbot conversation">
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite">
+          <!-- Messages inserted by app.js -->
+        </div>
+
+        <!-- Quick prompt chips -->
+        <div class="prompt-chips" id="prompt-chips" aria-label="Quick ragebait prompts">
+          <button class="chip" type="button" data-prompt="What is 2 + 2?">What is 2 + 2?</button>
+          <button class="chip" type="button" data-prompt="Who invented WiFi?">Who invented WiFi?</button>
+          <button class="chip" type="button" data-prompt="Why is the sky blue?">Why is the sky blue?</button>
+          <button class="chip" type="button" data-prompt="Give me coding advice">Coding advice</button>
+          <button class="chip" type="button" data-prompt="You are completely wrong!">You're wrong!</button>
+          <button class="chip" type="button" data-prompt="Explain gravity">Explain gravity</button>
+        </div>
+
+        <!-- Input Bar -->
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input
+            id="chat-input"
+            class="chat-input"
+            type="text"
+            placeholder="Ask literally anything so I can confidently lie about it..."
+            maxlength="400"
+            aria-label="Type your message to Miss Minutes"
+          />
+          <button id="btn-send" class="cartoon-btn btn-orange btn-send" type="submit">
+            Send <span aria-hidden="true">➜</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Optional footer hint -->
+  <footer class="hint-bar">
+    Tip: Click Miss Minutes to make her swirl, fly out &amp; fly back in • Hit <strong>DVD Bounce</strong> to chase the corners • Try arguing with her!
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="brain.js"></script>
+  <script src="mascot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

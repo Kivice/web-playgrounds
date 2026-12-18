@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="coral">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Kivice v2 — Playful Arcade Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Interactive Math Dot-Grid Ripple Canvas -->
+    <canvas id="dot-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticker canvas tray overlay -->
+    <div id="sticker-layer" class="sticker-layer" aria-label="Draggable stickers"></div>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <span class="brand mono">@Kivice<span class="v-tag">v2</span></span>
+          <span class="mini-status mono">● PLAY MODE</span>
+        </div>
+
+        <div class="controls">
+          <!-- 5-Color Accent Lab -->
+          <div class="swatches" role="group" aria-label="Color Lab">
+            <button class="swatch active" data-accent="coral" title="Hot Coral"></button>
+            <button class="swatch" data-accent="lime" title="Acid Lime"></button>
+            <button class="swatch" data-accent="violet" title="Electric Violet"></button>
+            <button class="swatch" data-accent="cyan" title="Cyber Cyan"></button>
+            <button class="swatch" data-accent="amber" title="Warm Amber"></button>
+          </div>
+
+          <button id="btn-gravity" class="pill-btn mono" type="button" title="Drop all cards with physics!">
+            ☄ Drop Gravity
+          </button>
+          <button id="btn-party" class="pill-btn mono" type="button" title="Confetti & color party">
+            🎉 Party
+          </button>
+          <button id="btn-sound" class="pill-btn mono" type="button" title="Toggle sound" aria-pressed="true">
+            🔊
+          </button>
+          <button id="btn-theme" class="pill-btn mono" type="button" title="Toggle Light/Dark">
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Clean Index -->
+    <main class="page">
+      <section class="hero phys-item">
+        <div class="eyebrow mono">INDEX v2.0 • KIRINYAGA, KE • DRAG, CLICK &amp; TYPE</div>
+        <h1 class="hero-title">
+          Philip Maina<br />
+          <span class="accent-word">ships &amp; breaks</span> cool things.
+        </h1>
+        <p class="hero-sub">
+          Year 3 Mathematics &amp; CS student • AI Evaluation (RLHF / LLM QA) • Full-stack &amp; mobile builder.
+          Same clean index—way more toys.
+        </p>
+
+        <div class="sticker-tray" aria-label="Sticker dispenser">
+          <span class="tray-label mono">PEEL A STICKER →</span>
+          <button class="sticker-seed" data-label="RLHF ✓" type="button">RLHF ✓</button>
+          <button class="sticker-seed" data-label="∫ f(x)dx" type="button">∫ f(x)dx</button>
+          <button class="sticker-seed" data-label="Flutter" type="button">Flutter</button>
+          <button class="sticker-seed" data-label="No Bugs*" type="button">No Bugs*</button>
+          <button class="sticker-seed" data-label="TypeScript" type="button">TypeScript</button>
+          <button class="sticker-seed" data-label="Python" type="button">Python</button>
+        </div>
+      </section>
+
+      <!-- Numbered Index -->
+      <section class="index-sec">
+        <div class="sec-head mono">
+          <span>01 / PROJECTS &amp; TOYS</span>
+          <span>Click any row to bounce</span>
+        </div>
+
+        <div class="card-grid" id="card-grid">
+          <article class="idx-card phys-item" data-url="https://kivice.github.io">
+            <div class="idx-top mono"><span>01</span><span>FLUTTER / API</span></div>
+            <h2>Ubaridi</h2>
+            <p>Clean, reliable mobile experience built for real-world everyday usage.</p>
+          </article>
+
+          <article class="idx-card phys-item">
+            <div class="idx-top mono"><span>02</span><span>FASTAPI / RADIUS</span></div>
+            <h2>WiFi Billing System</h2>
+            <p>Four-plane hotspot engine with M-Pesa Daraja STK, outbox jobs &amp; ledger invariants.</p>
+          </article>
+
+          <article class="idx-card phys-item">
+            <div class="idx-top mono"><span>03</span><span>RLHF / QA</span></div>
+            <h2>LLM Evaluation Lab</h2>
+            <p>Catching subtle reasoning bugs, edge-case hallucinations, and rubric failures.</p>
+          </article>
+
+          <article class="idx-card phys-item" data-url="../miss-minutes-ragebot/">
+            <div class="idx-top mono"><span>04</span><span>TOY • CANVAS</span></div>
+            <h2>Miss Minutes Ragebot ↗</h2>
+            <p>Cartoony orange AI that swirls, walks, bounces off DVD corners &amp; lies with confidence.</p>
+          </article>
+
+          <article class="idx-card phys-item" data-url="../avengers-doomsday-3d/">
+            <div class="idx-top mono"><span>05</span><span>TOY • THREE.JS</span></div>
+            <h2>Doomsday 3D Plot Map ↗</h2>
+            <p>Auto-playing emerald arcane timeline transitioning into clickable Battleworld.</p>
+          </article>
+
+          <article class="idx-card phys-item" data-url="../kivice-playground/">
+            <div class="idx-top mono"><span>06</span><span>PORTFOLIO v1</span></div>
+            <h2>Kivice Index v1 ↗</h2>
+            <p>The calmer editorial sibling with scramble hovers, RLHF bio rewrite &amp; Cmd+K.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live Interactive Terminal Dock -->
+      <section class="term-sec phys-item">
+        <div class="sec-head mono">
+          <span>02 / LIVE TERMINAL</span>
+          <span>Try: help • joke • gravity • party • color lime • clear</span>
+        </div>
+
+        <div class="terminal">
+          <div id="term-log" class="term-log mono" aria-live="polite">
+            <div class="term-line accent-text">welcome to @kivice-os v2.0 — type "help" for playful commands.</div>
+          </div>
+          <form id="term-form" class="term-form" autocomplete="off">
+            <span class="mono prompt-sym">kivice@play:~$</span>
+            <input id="term-input" class="term-input mono" type="text" placeholder="type a command..." />
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating confetti canvas -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <script src="app.js"></script>
+  </body>
+</html>

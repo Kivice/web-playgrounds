@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Kivice — Web Playgrounds Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        background: #f5f4f0;
+        color: #141619;
+        padding: 48px 20px 72px;
+        background-image: radial-gradient(rgba(20,22,25,0.09) 1.5px, transparent 1.5px);
+        background-size: 28px 28px;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+      .eyebrow { font-size: 0.78rem; color: #059669; font-weight: 700; margin-bottom: 10px; }
+      h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -1.2px; margin-bottom: 10px; }
+      .sub { color: #5c6268; font-size: 1.05rem; margin-bottom: 32px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: #fff;
+        border: 2.5px solid #141619;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 4px 4px 0 #141619;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+      .card:hover {
+        transform: translate(-2px, -3px);
+        border-color: #059669;
+        box-shadow: 6px 7px 0 #059669;
+      }
+      .tag { font-size: 0.7rem; font-weight: 700; color: #059669; margin-bottom: 8px; }
+      .card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+      .card p { font-size: 0.88rem; color: #5c6268; line-height: 1.45; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow mono">@KIVICE // INTERACTIVE WEB PLAYGROUNDS</div>
+      <h1>5 Fun Browser Experiments</h1>
+      <p class="sub">Zero-build HTML, CSS, JavaScript &amp; Three.js toys built to play with—separate from my main portfolio.</p>
+      <div class="grid">
+        <a class="card" href="./miss-minutes-ragebot/">
+          <div class="tag mono">01 • CARTOON CHATBOT</div>
+          <h2>Miss Minutes Ragebot ↗</h2>
+          <p>Cartoony orange-and-white AI that hallucinates every prompt, swirls, walks around &amp; bounces off DVD corners.</p>
+        </a>
+        <a class="card" href="./avengers-doomsday-3d/">
+          <div class="tag mono">02 • THREE.JS / WEBGL</div>
+          <h2>Avengers: Doomsday 3D ↗</h2>
+          <p>Auto-playing emerald arcane 3D timeline at 2× speed leading into clickable Battleworld &amp; God Emperor Doom.</p>
+        </a>
+        <a class="card" href="./kivice-playground/">
+          <div class="tag mono">03 • PORTFOLIO v1</div>
+          <h2>Kivice Index v1 ↗</h2>
+          <p>Clean editorial index with scramble hovers, RLHF bio rewrite, 3 accent swatches, Cmd+K &amp; debug grid.</p>
+        </a>
+        <a class="card" href="./kivice-arcade-v2/">
+          <div class="tag mono">04 • PORTFOLIO v2</div>
+          <h2>Kivice Arcade v2 ↗</h2>
+          <p>5-color lab, draggable stickers, interactive dot-grid ripple, gravity-drop physics &amp; live terminal.</p>
+        </a>
+        <a class="card" href="./kivice-unhinged-v3/">
+          <div class="tag mono">05 • PORTFOLIO v3</div>
+          <h2>Kivice Unhinged v3 ↗</h2>
+          <p>Runaway button gag, barrel roll, retro meme popups, rave mode, Comic Sans toggle &amp; Fix It button.</p>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

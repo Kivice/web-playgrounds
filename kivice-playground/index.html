@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="mint">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Philip Maina (@Kivice) — Interactive Index Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Optional Debug / Math Grid Overlay -->
+    <div id="debug-grid" class="debug-grid" aria-hidden="true">
+      <div id="debug-coords" class="debug-coords">x: 000 | y: 000</div>
+    </div>
+
+    <!-- Spark particles canvas -->
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating project preview card -->
+    <div id="preview-floater" class="preview-floater" aria-hidden="true">
+      <div class="pf-top">
+        <span id="pf-tag" class="mono pf-tag">MOBILE</span>
+        <span id="pf-year" class="mono pf-year">2026</span>
+      </div>
+      <div id="pf-art" class="pf-art"></div>
+      <p id="pf-desc" class="pf-desc"></p>
+    </div>
+
+    <!-- Sticky minimalist top bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand mono" data-scramble="@Kivice">@Kivice<span class="cursor">_</span></a>
+
+        <div class="controls">
+          <div class="live-clock mono" title="East Africa Time (Kirinyaga, KE)">
+            <span class="status-dot"></span>
+            <span id="eat-clock">00:00:00 EAT</span>
+          </div>
+
+          <!-- 3-Dot Accent Swatch Switcher -->
+          <div class="swatches" role="group" aria-label="Accent color choice">
+            <button class="swatch active" data-accent="mint" title="Signal Mint (Dev / AI Lab)" aria-label="Signal Mint"></button>
+            <button class="swatch" data-accent="cobalt" title="Cobalt Ink (Math / Blueprint)" aria-label="Cobalt Ink"></button>
+            <button class="swatch" data-accent="tangerine" title="Tangerine Pop (Playful)" aria-label="Tangerine Pop"></button>
+          </div>
+
+          <button id="btn-cmd" class="icon-pill mono" type="button" title="Open Command Palette (Ctrl/Cmd + K)">
+            ⌘K
+          </button>
+
+          <button id="btn-grid" class="icon-pill mono" type="button" title="Toggle Math/Debug Inspector Grid">
+            ⊞ Grid
+          </button>
+
+          <button id="btn-theme" class="icon-pill" type="button" title="Toggle Light/Dark theme">
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scroll-linked active index rail (desktop) -->
+    <nav class="index-rail mono" aria-label="Section index">
+      <a href="#about" class="rail-item active" data-target="about">01</a>
+      <a href="#projects" class="rail-item" data-target="projects">02</a>
+      <a href="#rlhf" class="rail-item" data-target="rlhf">03</a>
+      <a href="#sandbox" class="rail-item" data-target="sandbox">04</a>
+      <a href="#contact" class="rail-item" data-target="contact">05</a>
+    </nav>
+
+    <!-- Clean Index Page Container -->
+    <main id="top" class="page">
+      <!-- 01 / ABOUT -->
+      <section id="about" class="section hero">
+        <div class="eyebrow mono">
+          <span class="accent-text">01 /</span> KIRINYAGA, KE • PLAYGROUND EDITION
+        </div>
+        <h1 class="hero-title" data-scramble="Philip Maina Gachie">Philip Maina Gachie</h1>
+        <p class="hero-role">
+          Year 3 <span class="highlight">Mathematics &amp; CS</span> student building reliable software &amp; evaluating AI systems (RLHF, LLM QA).
+        </p>
+
+        <!-- Interactive RLHF Bio Box -->
+        <div class="bio-card" data-box="bio.txt">
+          <div class="bio-header mono">
+            <span>MODEL OUTPUT • <span id="bio-version">v1.0 (Honest)</span></span>
+            <span id="bio-tokens" class="muted">42 tokens • 0.12s</span>
+          </div>
+          <p id="bio-text" class="bio-text">
+            I turn messy real-world problems into clean code—across TypeScript, Flutter, and Python—while stress-testing AI models so they hallucinate less than your favorite group chat.
+          </p>
+          <div class="bio-actions">
+            <button id="btn-thumbs-up" class="rlhf-btn mono" type="button">
+              👍 Helpful <span id="up-count" class="badge">12</span>
+            </button>
+            <button id="btn-thumbs-down" class="rlhf-btn mono" type="button">
+              👎 Hallucinated
+            </button>
+            <span id="rlhf-note" class="rlhf-note mono muted"></span>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <button id="btn-copy-email" class="btn-primary magnetic" type="button">
+            Copy Email
+          </button>
+          <button id="btn-surprise" class="btn-ghost magnetic" type="button">
+            ✦ Surprise Me
+          </button>
+          <a href="#projects" class="btn-link mono">Browse Index ↓</a>
+        </div>
+      </section>
+
+      <!-- 02 / PROJECTS INDEX -->
+      <section id="projects" class="section" data-box="projects.index">
+        <div class="section-head">
+          <span class="mono accent-text">02 / SELECTED WORK</span>
+          <span class="mono muted">Hover rows for preview</span>
+        </div>
+
+        <div class="index-list" id="project-list">
+          <!-- Injected by app.js -->
+        </div>
+      </section>
+
+      <!-- 03 / RLHF & MATH MINI-LAB -->
+      <section id="rlhf" class="section" data-box="lab.module">
+        <div class="section-head">
+          <span class="mono accent-text">03 / QUICK AI EVAL MINI-GAME</span>
+          <span class="mono muted" id="eval-score">Score: 0 / 3</span>
+        </div>
+
+        <div class="eval-card">
+          <div class="eval-prompt mono" id="eval-prompt">Loading prompt...</div>
+          <div class="eval-grid">
+            <button class="eval-choice" data-pick="a" type="button" id="eval-a"></button>
+            <button class="eval-choice" data-pick="b" type="button" id="eval-b"></button>
+          </div>
+          <div class="eval-footer">
+            <span id="eval-feedback" class="mono muted">Pick the stronger AI response (like RLHF).</span>
+            <button id="btn-next-eval" class="icon-pill mono" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / SANDBOX -->
+      <section id="sandbox" class="section" data-box="sandbox.dir">
+        <div class="section-head">
+          <span class="mono accent-text">04 / SANDBOX &amp; FUN EXPERIMENTS</span>
+          <span class="mono muted">Side quests</span>
+        </div>
+
+        <div class="sandbox-grid">
+          <a href="../miss-minutes-ragebot/" target="_blank" rel="noopener" class="sandbox-card magnetic">
+            <div class="mono muted">EXP-01 • CANVAS / SVG</div>
+            <h3 data-scramble="Miss Minutes Ragebot">Miss Minutes Ragebot ↗</h3>
+            <p>Cartoony orange AI that confidently hallucinates every prompt, swirls, walks, and chases DVD corners.</p>
+          </a>
+          <a href="../avengers-doomsday-3d/" target="_blank" rel="noopener" class="sandbox-card magnetic">
+            <div class="mono muted">EXP-02 • THREE.JS / WEBGL</div>
+            <h3 data-scramble="Doomsday 3D Plot Map">Doomsday 3D Plot Map ↗</h3>
+            <p>Auto-playing 3D arcane timeline at 2× speed transitioning into clickable Battleworld &amp; God Emperor Doom.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 05 / CONTACT -->
+      <section id="contact" class="section footer-sec">
+        <div class="section-head">
+          <span class="mono accent-text">05 / GET IN TOUCH</span>
+          <span class="mono muted">Open for internships</span>
+        </div>
+        <div class="footer-row">
+          <p class="footer-copy">
+            Want to build something sharp—or slightly unhinged? Press <kbd class="mono">⌘K</kbd> anytime to play with the index.
+          </p>
+          <a href="https://kivice.github.io" target="_blank" rel="noopener" class="btn-ghost mono">
+            Original kivice.github.io ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cmd+K Command Palette Modal -->
+    <div id="cmd-backdrop" class="cmd-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-modal">
+        <input id="cmd-input" class="cmd-input mono" type="text" placeholder="Type a command... (grid, mint, dark, surprise)" autocomplete="off" />
+        <div id="cmd-list" class="cmd-list"></div>
+      </div>
+    </div>
+
+    <!-- Subtle toast -->
+    <div id="toast" class="toast mono" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

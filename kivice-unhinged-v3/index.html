@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-chaos="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Kivice v3 — UNHINGED EDITION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Cursor emoji trail layer -->
+    <div id="trail-layer" aria-hidden="true"></div>
+    <!-- Retro popup layer -->
+    <div id="popup-layer" aria-live="polite"></div>
+    <!-- Confetti canvas -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Unhinged Breaking News Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track mono">
+        ★ BREAKING: @KIVICE PUSHED TO MAIN ON A FRIDAY &nbsp;•&nbsp; ZERO REGRETS &nbsp;•&nbsp; RLHF CONFIDENCE: 412% &nbsp;•&nbsp; PRESS EVERY BUTTON &nbsp;•&nbsp; DO NOT SHOW HR (OR DO?) &nbsp;•&nbsp;
+        ★ BREAKING: @KIVICE PUSHED TO MAIN ON A FRIDAY &nbsp;•&nbsp; ZERO REGRETS &nbsp;•&nbsp; RLHF CONFIDENCE: 412% &nbsp;•&nbsp; PRESS EVERY BUTTON &nbsp;•&nbsp; DO NOT SHOW HR (OR DO?) &nbsp;•&nbsp;
+      </div>
+    </div>
+
+    <!-- Chaos Control Header -->
+    <header class="chaos-bar">
+      <div class="brand-wrap">
+        <span class="brand mono">@Kivice<span class="badge-v3">v3 UNHINGED</span></span>
+        <div class="sanity-pill mono">
+          SANITY: <span id="sanity-val">100%</span>
+        </div>
+      </div>
+
+      <div class="chaos-btns">
+        <button id="btn-roll" class="cbtn c-pink" type="button">🌀 Barrel Roll</button>
+        <button id="btn-popups" class="cbtn c-yellow" type="button">💥 Spawn Popups</button>
+        <button id="btn-rave" class="cbtn c-cyan" type="button">🌈 Rave Mode</button>
+        <button id="btn-comic" class="cbtn c-white" type="button">🤪 Comic Sans</button>
+        <button id="btn-fix" class="cbtn c-green" type="button" title="Emergency calm mode for recruiters">🧯 Fix It</button>
+      </div>
+    </header>
+
+    <!-- Main Unhinged Index -->
+    <main id="world" class="world">
+      <section class="hero-card wobble-target">
+        <div class="mono tiny-tag">// WARNING: CONTAINS PURE DEVELOPER ENERGY</div>
+        <h1 class="mega-title" id="hero-title">
+          PHILIP MAINA<br />
+          <span class="skew-hl">GOES FULL GOBLIN</span>
+        </h1>
+        <p class="hero-desc">
+          Year 3 Math &amp; CS • Kirinyaga, KE • AI Evaluation (RLHF) &amp; Software Dev.
+          I normally build clean, serious systems—this version escaped containment.
+        </p>
+
+        <!-- Runaway Button Gag! -->
+        <div class="hire-arena" id="hire-arena">
+          <button id="btn-hire" class="hire-btn" type="button">
+            HIRE PHILIP ✓
+          </button>
+          <button id="btn-reject" class="reject-btn mono" type="button">
+            No Thanks
+          </button>
+          <span id="taunt" class="taunt mono"></span>
+        </div>
+      </section>
+
+      <!-- Unhinged Project Index -->
+      <section class="index-grid">
+        <article class="ucard wobble-target" data-url="../miss-minutes-ragebot/">
+          <span class="uc-num mono">01 // CHAOS</span>
+          <h2>Miss Minutes Ragebot ↗</h2>
+          <p>Orange clock AI that swirls, walks, bounces off DVD corners &amp; gaslights you on purpose.</p>
+        </article>
+
+        <article class="ucard wobble-target" data-url="../avengers-doomsday-3d/">
+          <span class="uc-num mono">02 // WEBGL</span>
+          <h2>Doomsday 3D Map ↗</h2>
+          <p>Auto-playing emerald 3D movie timeline at 2× speed with clickable Battleworld lands.</p>
+        </article>
+
+        <article class="ucard wobble-target" data-url="../kivice-playground/">
+          <span class="uc-num mono">03 // CLEAN</span>
+          <h2>Kivice Index v1 ↗</h2>
+          <p>The polite sibling with scramble hovers, RLHF bio rewrite, 3 swatches &amp; Cmd+K.</p>
+        </article>
+
+        <article class="ucard wobble-target" data-url="../kivice-arcade-v2/">
+          <span class="uc-num mono">04 // ARCADE</span>
+          <h2>Kivice Arcade v2 ↗</h2>
+          <p>Gravity-dropping cards, draggable stickers, interactive dot-grid &amp; live terminal.</p>
+        </article>
+
+        <article class="ucard wobble-target" data-url="https://kivice.github.io">
+          <span class="uc-num mono">05 // PROD</span>
+          <h2>Real kivice.github.io ↗</h2>
+          <p>The clean, recruiter-safe portfolio that doesn't spin or run away from your cursor.</p>
+        </article>
+
+        <article class="ucard wobble-target uc-mystery" id="uc-mystery">
+          <span class="uc-num mono">06 // ???</span>
+          <h2>DO NOT CLICK THIS</h2>
+          <p>Seriously, don't. Every time someone clicks this card, sanity drops by 25%.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
