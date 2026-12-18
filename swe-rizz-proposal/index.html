@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-sigma="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>git commit -m "date with me?" — Sigma Sheng Rizz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Sigma glow & confetti/hearts layer -->
+    <div class="aurora" aria-hidden="true"></div>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="mono brand-cmd">git merge <span class="rose">us</span></span>
+        <span class="rizz-pill mono">RIZZ: <strong id="rizz-val">9999+</strong></span>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-sigma" class="ctrl-pill active mono" type="button">🕶 Sigma Mode</button>
+        <button id="btn-voice" class="ctrl-pill active mono" type="button">🎙 VO: ON</button>
+        <button id="btn-sfx" class="ctrl-pill active mono" type="button">🔊 SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Sigma Hero Stage + Voice-Over Line Card -->
+      <section class="hero-card">
+        <div class="sigma-badge" id="sigma-badge" aria-hidden="true">
+          <!-- Playful Sigma Sunglasses SVG -->
+          <svg viewBox="0 0 120 44" width="88" height="34">
+            <rect x="4" y="6" width="50" height="30" rx="8" fill="#09090d" stroke="#ff5e8e" stroke-width="3" />
+            <rect x="66" y="6" width="50" height="30" rx="8" fill="#09090d" stroke="#ff5e8e" stroke-width="3" />
+            <line x1="54" y1="16" x2="66" y2="16" stroke="#ff5e8e" stroke-width="4" />
+            <path d="M12 14 L26 14 L18 28 Z" fill="rgba(255,255,255,0.22)" />
+            <path d="M74 14 L88 14 L80 28 Z" fill="rgba(255,255,255,0.22)" />
+          </svg>
+        </div>
+
+        <div class="eyebrow mono">CLASSIFIED PR • REVIEWER: MY FAVORITE SWE</div>
+        <h1>Will You Merge<br /><span class="gradient-text">With Me?</span></h1>
+
+        <!-- Category Tabs -->
+        <div class="tabs" role="tablist" aria-label="Pickup line categories">
+          <button class="tab active mono" data-cat="all" type="button">All Rizz</button>
+          <button class="tab mono" data-cat="sheng" type="button">🇰🇪 Sheng</button>
+          <button class="tab mono" data-cat="swe" type="button">💻 SWE Nerdy</button>
+          <button class="tab mono" data-cat="sigma" type="button">🗿 Sigma Unhinged</button>
+        </div>
+
+        <!-- Spoken Corny Line Box -->
+        <div class="line-box" id="line-box">
+          <div class="line-meta mono">
+            <span id="line-tag" class="tag">🇰🇪 SHENG RIZZ</span>
+            <div id="eq-bars" class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p id="line-text" class="line-text"></p>
+          <p id="line-sub" class="line-sub"></p>
+
+          <div class="line-actions">
+            <button id="btn-play-vo" class="btn-rose" type="button">🎙 Play My VO</button>
+            <button id="btn-next" class="btn-ghost" type="button">🎲 Next Line</button>
+            <button id="btn-surprise" class="btn-gold" type="button">✨ Surprise Her</button>
+          </div>
+
+          <!-- Clean VO File Slot / Sync Bar -->
+          <div class="vo-slot mono">
+            <span id="vo-file-label">Slot: <code>audio/sheng-1.mp3</code></span>
+            <label class="vo-upload-link" title="Test a local recording right now without moving files">
+              Test file
+              <input id="vo-file-input" type="file" accept="audio/*" hidden />
+            </label>
+          </div>
+          <div class="vo-progress"><div id="vo-progress-fill" class="vo-progress-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- Must-Accept Date Scheduler -->
+      <section class="date-card">
+        <div class="eyebrow mono">REQUIRED DEPLOYMENT • NO ROLLBACKS</div>
+        <h2>Lock In Our Date</h2>
+        <p class="date-lead">Pick the day, time, and vibe. Rejection endpoint returns <code>403 Forbidden</code>.</p>
+
+        <div class="picker-grid">
+          <label class="field">
+            <span class="mono">DAY</span>
+            <input id="date-day" type="date" />
+          </label>
+          <label class="field">
+            <span class="mono">TIME</span>
+            <input id="date-time" type="time" value="18:30" />
+          </label>
+        </div>
+
+        <div class="vibe-grid" role="group" aria-label="Date vibe">
+          <button class="vibe-chip active" data-vibe="Coffee &amp; Debugging" type="button">☕ Coffee &amp; Debugging</button>
+          <button class="vibe-chip" data-vibe="Arcade &amp; Wings" type="button">🎮 Arcade &amp; Wings</button>
+          <button class="vibe-chip" data-vibe="Sunset Walk &amp; Vibes" type="button">🌇 Sunset Walk &amp; Vibes</button>
+          <button class="vibe-chip" data-vibe="Pizza &amp; Pair-Programming" type="button">🍕 Pizza &amp; Pair-Prog</button>
+        </div>
+
+        <!-- Runaway No Button Arena -->
+        <div class="decision-arena" id="decision-arena">
+          <button id="btn-yes" class="btn-yes" type="button">
+            YES, IT'S A DATE ✓
+          </button>
+          <button id="btn-no" class="btn-no mono" type="button">
+            No / Busy
+          </button>
+        </div>
+        <p id="taunt" class="taunt mono"></p>
+      </section>
+    </main>
+
+    <!-- Date Confirmation Ticket Modal -->
+    <div id="ticket-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Date confirmed">
+      <div class="ticket">
+        <div class="ticket-kicker mono">PR #001 • STATUS: MERGED ✓</div>
+        <h2 class="ticket-title">IT'S A DATE!! 🥂</h2>
+        <p class="ticket-sub">No merge conflicts detected. Screenshot or send this receipt!</p>
+
+        <div class="ticket-details mono" id="ticket-details"></div>
+
+        <div class="ticket-actions">
+          <button id="btn-copy-ticket" class="btn-rose" type="button">📋 Copy Invite Text</button>
+          <button id="btn-close-ticket" class="btn-ghost" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surprise Floating Banner -->
+    <div id="surprise-banner" class="surprise-banner mono" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

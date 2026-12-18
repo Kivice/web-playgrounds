@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Quick Quiz for Mwalimu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Climax celebration layer (completely dormant until the date emerges!) -->
+    <canvas id="climax-canvas" aria-hidden="true"></canvas>
+
+    <main class="shell">
+      <header class="mini-head">
+        <span class="brand">For Mwalimu</span>
+        <span id="counter" class="counter">1 / 5</span>
+      </header>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- Quiet, light question stage (zero reactions during Q1-Q5!) -->
+      <section id="quiz-stage" class="card">
+        <div class="q-meta">
+          <p id="q-tag" class="tag">Biology</p>
+          <span id="q-icon" class="q-icon" aria-hidden="true">♡</span>
+        </div>
+        <h1 id="q-text" class="q-text"></h1>
+        <p id="q-sub" class="q-sub"></p>
+        <p id="q-detail" class="q-detail"></p>
+
+        <div class="btn-row">
+          <button id="btn-a" class="choice-btn primary" type="button"></button>
+          <button id="btn-b" class="choice-btn" type="button"></button>
+        </div>
+      </section>
+
+      <!-- Subtle pause beat right before the climax reveal -->
+      <section id="reveal-beat" class="reveal-beat hidden" aria-live="polite">
+        <p class="beat-text">Wait for it...</p>
+      </section>
+
+      <!-- THE CLIMAX: Date Form Emerges! -->
+      <section id="date-stage" class="card date-card hidden" aria-live="polite">
+        <p class="climax-eyebrow">5 / 5 — Finally, the real question</p>
+        <h1 class="climax-title">Okay Mwalimu… <em>you passed.</em></h1>
+        <p class="climax-sub">No syllabus, no marking papers. Just pick a day and time and let me take you out.</p>
+
+        <div class="picker-grid">
+          <label class="field">
+            <span>Day</span>
+            <input id="date-day" type="date" />
+          </label>
+          <label class="field">
+            <span>Time</span>
+            <input id="date-time" type="time" value="17:30" />
+          </label>
+        </div>
+
+        <div class="vibes" role="group" aria-label="Date idea">
+          <button class="vibe active" data-vibe="Coffee &amp; Laughs" type="button">Coffee &amp; Laughs</button>
+          <button class="vibe" data-vibe="Chipo Mwitu Date" type="button">Chipo Mwitu</button>
+          <button class="vibe" data-vibe="Ice Cream &amp; Sunset Walk" type="button">Ice Cream Walk</button>
+          <button class="vibe" data-vibe="Dinner &amp; Zero Syllabus" type="button">Dinner</button>
+        </div>
+
+        <div class="decision-row">
+          <button id="btn-yes" class="yes-btn" type="button">Yes, it's a date</button>
+          <button id="btn-no" class="no-btn" type="button">Maybe later</button>
+        </div>
+        <p id="no-note" class="no-note"></p>
+      </section>
+
+      <!-- Final Receipt Modal -->
+      <div id="receipt-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="receipt">
+          <p class="climax-eyebrow">Confirmed</p>
+          <h2>See you then, Mwalimu.</h2>
+          <pre id="receipt-text" class="receipt-body"></pre>
+          <div class="btn-row center">
+            <button id="btn-copy" class="yes-btn" type="button">Copy for WhatsApp</button>
+            <button id="btn-close" class="choice-btn" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
